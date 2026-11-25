@@ -31,7 +31,7 @@ export const games = [
     },
     whereToPlay: "Jogue agora, aqui 👆 na sala de estudos",
     standLocation: "Encontre a FORJA no estande principal",
-    socialUrl: "https://www.instagram.com/ismaliagame/",
+    socialUrl: "https://www.instagram.com/arkadiagstudio/",
     image: "/assets/games/ismalia.png",
   },
   {
@@ -49,7 +49,7 @@ export const games = [
     },
     whereToPlay: "Jogue agora, aqui 👆 na sala de estudos",
     standLocation: "Encontre a FORJA no estande principal",
-    socialUrl: "https://www.instagram.com/thepartyoflosers/",
+    socialUrl: "https://www.instagram.com/parafusers/",
     image: "/assets/games/the-party-of-losers.png",
   },
   {
