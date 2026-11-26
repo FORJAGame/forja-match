@@ -46,6 +46,7 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 | E3 | Remover assets não utilizados e corrigir nome do `FORJAHub.glb` | P3 | Código |
 | E4 | `standLocation` definido mas não exibido | P3 | Código |
 | E5 | Código morto e duplicado em componentes | P3 | Código |
+| E6 | CI no GitHub Actions com lint, build e testes | P1 | Código |
 | F1 | Carregar jogos e cards de fonte externa por evento | Futuro | Futuro |
 
 ---
@@ -225,6 +226,7 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 
 ### C4 · Script e teste de balanceamento dos resultados
 **Labels:** `enhancement`, `area:match`, `P1`
+**Depende de:** E6
 
 **Critérios de aceite**
 - [ ] `npm run simulate` mostra a distribuição de vencedores e os empates em todas as combinações (ou numa amostra, se forem muitas).
@@ -338,6 +340,21 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 - [ ] Remover o CSS `.debug-result` sem uso.
 - [ ] Extrair a lógica de tela cheia (duplicada em `StartScreen` e `AdminExport`) para um hook.
 
+### E6 · CI no GitHub Actions com lint, build e testes
+**Labels:** `chore`, `area:codigo`, `P1`
+
+**Contexto:** hoje lint e build só rodam se alguém lembrar (o guia D1 pede isso à mão), e o projeto não tem framework de testes. C3 e C4 pedem testes automatizados, mas eles só protegem o match se rodarem sozinhos em cada PR. Tudo aqui é gratuito para repositório público e não precisa de infraestrutura própria.
+
+**Critérios de aceite**
+- [ ] Vitest configurado, com o script `npm test` no `package.json`.
+- [ ] Primeiros testes para `src/utils/match.js` (pontuação e calibração) e `src/utils/csv.js` (exportação).
+- [ ] Workflow `.github/workflows/ci.yml` roda `npm ci`, `npm run lint`, `npm run build` e `npm test` a cada push na `main` e a cada PR.
+- [ ] A branch `main` só aceita merge com a CI verde.
+- [ ] Dependabot ativado para as dependências npm e para as Actions.
+- [ ] Guia de novo jogo (D1) e README citam `npm test`.
+
+**Fora do escopo:** SonarQube Cloud e CodeQL. Os dois são gratuitos para repositório público e podem entrar depois, sobre esta mesma CI.
+
 ---
 
 ## Épico F — Futuro
@@ -357,7 +374,7 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 ## Ordem sugerida
 
 1. **Antes do próximo evento:** A1, A2, A3, A4, A6.
-2. **Metodologia (foco atual):** B3 → C1 → C2, C3, C4 → C5, junto com D1.
+2. **Metodologia (foco atual):** B3 → C1 → C2 → E6 → C3, C4 → C5, junto com D1.
 3. **Dados:** B1, B2.
 4. **Robustez e desempenho:** A5, A7, A8, A9, D2, E1, E2.
 5. **Limpeza:** D3, D4, E3, E4, E5.
