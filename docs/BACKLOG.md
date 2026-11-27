@@ -47,7 +47,10 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 | E4 | `standLocation` definido mas não exibido | P3 | Código |
 | E5 | Código morto e duplicado em componentes | P3 | Código |
 | E6 | CI no GitHub Actions com lint, build e testes | P1 | Código |
-| F1 | Carregar jogos e cards de fonte externa por evento | Futuro | Futuro |
+| F1 | Carregar jogos e cards de fonte externa por evento | Futuro | Futuro e avulsas |
+| F2 | Atualizar os dados de Ecos da Mata | P2 | Futuro e avulsas |
+| F3 | Dashboard para análise dos dados | P2 | Futuro e avulsas |
+| F4 | Atualizar os links dos Instagrams dos estúdios | Concluída | Futuro e avulsas |
 
 ---
 
@@ -357,7 +360,9 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 
 ---
 
-## Épico F — Futuro
+## Épico F — Futuro e avulsas
+
+Além do que fica para depois, este épico guarda issues abertas direto no GitHub, fora dos outros épicos. Elas mantêm o ID original para não precisar renomear.
 
 ### F1 · Carregar jogos e cards de fonte externa por evento
 **Labels:** `enhancement`, `area:conteudo`, `Futuro`
@@ -369,13 +374,44 @@ Mapeamento do que precisa ser feito no projeto, organizado em épicos. Cada item
 - [ ] Validação do conteúdo (limites do D1) antes de publicar.
 - [ ] Imagens entram automaticamente no cache offline.
 
+### F2 · Atualizar os dados de Ecos da Mata
+**Labels:** `enhancement`, `area:conteudo`, `P2`
+**Issue:** #9
+
+**Contexto:** o jogo está comentado em `src/data/games.js`, com descrição provisória ("Um jogo sobre..."), imagem de placeholder e `socialUrl` vazio. Depende do time do jogo enviar o material.
+
+**Critérios de aceite**
+- [ ] Descrição, tags, imagem e Instagram preenchidos, seguindo o guia D1.
+- [ ] Imagem em `public/assets/games/` e no cache offline.
+- [ ] Jogo descomentado e simulação de balanceamento dentro da faixa aceitável (C4).
+
+### F3 · Dashboard para análise dos dados
+**Labels:** `enhancement`, `area:telemetria`, `P2`
+**Issue:** #4
+
+**Contexto:** a issue foi aberta sem descrição. Outros itens (B1, B3, D4) citam um painel em Streamlit que lê o Firestore. Falta confirmar se esse painel é o dashboard pedido aqui.
+
+**Critérios de aceite**
+- [ ] Confirmar se o painel Streamlit atende a issue. Se atender, fechar com o link do painel.
+- [ ] Se não atender, descrever na issue quais análises faltam.
+
+### F4 · Atualizar os links dos Instagrams dos estúdios
+**Labels:** `enhancement`, `area:conteudo`
+**Issue:** #43 · **Status:** concluída
+
+**Contexto:** vários estúdios mudaram o @ no Instagram, e os QR codes apontavam para perfis antigos.
+
+**Critérios de aceite**
+- [x] Verificação e atualização de todos os links do Instagram.
+
 ---
 
 ## Ordem sugerida
 
 1. **Antes do próximo evento:** A1, A2, A3, A4, A6.
 2. **Metodologia (foco atual):** B3 → C1 → C2 → E6 → C3, C4 → C5, junto com D1.
-3. **Dados:** B1, B2.
+3. **Dados:** B1, B2, F3.
 4. **Robustez e desempenho:** A5, A7, A8, A9, D2, E1, E2.
 5. **Limpeza:** D3, D4, E3, E4, E5.
-6. **Futuro:** F1.
+6. **Quando chegar o material do time:** F2.
+7. **Futuro:** F1.
